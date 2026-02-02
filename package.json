@@ -1,0 +1,48 @@
+{
+  "name": "winning-cv-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for AI-powered job matching and CV generation",
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "winning-cv-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "cv",
+    "resume",
+    "job-search",
+    "linkedin",
+    "seek",
+    "ai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@types/pdf-parse": "^1.1.5",
+    "cheerio": "^1.0.0",
+    "mammoth": "^1.11.0",
+    "openai": "^4.0.0",
+    "pdf-parse": "^2.4.5",
+    "playwright": "^1.40.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ]
+}
