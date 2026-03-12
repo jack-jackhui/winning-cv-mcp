@@ -10,6 +10,16 @@ import { searchJobs, searchJobsSchema } from "./tools/search-jobs.js";
 import { matchJobs, matchJobsSchema } from "./tools/match-jobs.js";
 import { analyzeJob, analyzeJobSchema } from "./tools/analyze-job.js";
 import { generateCV, generateCVSchema } from "./tools/generate-cv.js";
+import {
+  indexCV,
+  indexCVSchema,
+  searchKnowledgeBase,
+  searchKnowledgeBaseSchema,
+  getUnifiedExperience,
+  getUnifiedExperienceSchema,
+  generateSmartCV,
+  generateSmartCVSchema,
+} from "./tools/knowledge-base.js";
 
 const server = new Server(
   {
@@ -51,6 +61,30 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
           "Generate a tailored CV optimized for a specific job. Takes your base CV and job details (URL or direct input), then creates a customized version emphasizing relevant skills and experience. Supports markdown, plain text, or structured output formats with professional, creative, technical, or executive tones.",
         inputSchema: generateCVSchema,
       },
+      {
+        name: "index_cv",
+        description:
+          "Index a CV version into the knowledge base for intelligent CV generation. Extracts sections (summary, experience, skills, education) and stores them with full-text search capability. Required before using generate_smart_cv.",
+        inputSchema: indexCVSchema,
+      },
+      {
+        name: "search_knowledge_base",
+        description:
+          "Search across all indexed CV content using full-text search. Find relevant experience, skills, and achievements from your CV history. Useful for discovering content to include in applications.",
+        inputSchema: searchKnowledgeBaseSchema,
+      },
+      {
+        name: "get_unified_experience",
+        description:
+          "Get a consolidated view of all experience from all indexed CV versions. Merges and deduplicates experience bullets, summaries, and skills. Optionally filter by specific skills.",
+        inputSchema: getUnifiedExperienceSchema,
+      },
+      {
+        name: "generate_smart_cv",
+        description:
+          "Generate an optimal CV using ALL indexed CV versions from the knowledge base. Intelligently selects the best content from your CV history to create a tailored CV for the job description. More powerful than generate_cv as it draws from multiple CV versions.",
+        inputSchema: generateSmartCVSchema,
+      },
     ],
   };
 });
@@ -71,6 +105,18 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
     case "generate_cv":
       return await generateCV(args);
+
+    case "index_cv":
+      return await indexCV(args);
+
+    case "search_knowledge_base":
+      return await searchKnowledgeBase(args);
+
+    case "get_unified_experience":
+      return await getUnifiedExperience(args);
+
+    case "generate_smart_cv":
+      return await generateSmartCV(args);
 
     default:
       throw new Error(`Unknown tool: ${name}`);
